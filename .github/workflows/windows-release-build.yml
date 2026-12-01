@@ -76,6 +76,12 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Install plugin build tools
+        shell: pwsh
+        run: |
+          npm install --prefix .ci-tools/typescript --no-audit --no-fund typescript@5.9.3
+          corepack enable
+
       - name: Build and package Windows app
         if: inputs.products != 'cli'
         shell: pwsh
